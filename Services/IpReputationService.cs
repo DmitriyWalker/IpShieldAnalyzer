@@ -73,7 +73,7 @@ namespace IpShieldAnalyzer.Services
                 var dadataData = await GetDadataData(ip);
                 if (dadataData != null)
                 {
-                    string country = dadataData.Locations?.FirstOrDefault()?.Country;
+                    string country = dadataData.Locations?.FirstOrDefault()?.Country ?? "";
                     return BuildFallbackResponse(ip, country, "DaData (limited)");
                 }
             }
